@@ -7,7 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q ExpressiveKeyboard.zip
+      - run: |
+          unzip -q "$(ls *.zip | head -n 1)"
+          ls
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
